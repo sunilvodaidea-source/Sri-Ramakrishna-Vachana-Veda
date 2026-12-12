@@ -162,12 +162,16 @@ function openSong(id) {
   const song = songs.find(item => String(item.id) === String(id));
   if (song?.url) window.open(song.url, "_blank", "noopener,noreferrer");
 }
-
 async function showAdminLogin() {
   try {
-    
+
+    const result = await window.signInWithPopup(
+      window.auth,
+      window.provider
+    );
 
     if (result.user.uid === ADMIN_UID) {
+
       isAdmin = true;
 
       document.getElementById("adminPanel").style.display = "block";
@@ -180,10 +184,20 @@ async function showAdminLogin() {
         "✅ Admin Login : " + result.user.email;
 
       render();
+
     } else {
+
       alert("ನೀವು Admin ಅಲ್ಲ");
       await window.signOut(window.auth);
+
     }
+
+  } catch (err) {
+
+    console.error(err);
+    alert(err.message);
+
+  }
 
   } catch (err) {
     console.error(err);
