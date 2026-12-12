@@ -163,7 +163,14 @@ function openSong(id) {
   if (song?.url) window.open(song.url, "_blank", "noopener,noreferrer");
 }
   async function showAdminLogin() {
-  alert("Google Login setup test");
+
+  const result = await window.signInWithPopup(
+    window.auth,
+    window.provider
+  );
+
+  alert("UID = " + result.user.uid);
+
 }
 
 function logoutAdmin() {
