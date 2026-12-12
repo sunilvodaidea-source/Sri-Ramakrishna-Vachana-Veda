@@ -286,15 +286,7 @@ async function loadSongs() {
       return { id: item.id, name: data.name || "ಹೆಸರಿಲ್ಲದ ಆಡಿಯೋ", type: data.type || "Audio", url: data.url || "" };
     });
     // Ensure the MEGA link supplied for the first track is present in Firestore.
-    if (!songs.some(item => item.url === MEGA_DEFAULT_URL)) {
-      const ref = await window.addDoc(window.collection(window.db, "posts"), {
-        name: "ಸ್ವಾಮಿ ಪುರುಷೋತ್ತಮಾನಂದ ಪ್ರವಚನ - 1",
-        url: MEGA_DEFAULT_URL,
-        type: "Audio",
-        createdAt: new Date()
-      });
-      songs.unshift({ id: ref.id, name: "ಸ್ವಾಮಿ ಪುರುಷೋತ್ತಮಾನಂದ ಪ್ರವಚನ - 1", type: "Audio", url: MEGA_DEFAULT_URL });
-    }
+    
     render();
     document.getElementById("status").textContent = "✅ Firebase Connected";
   } catch (err) {
