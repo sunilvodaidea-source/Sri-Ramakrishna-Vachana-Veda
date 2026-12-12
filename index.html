@@ -163,53 +163,14 @@ function openSong(id) {
   if (song?.url) window.open(song.url, "_blank", "noopener,noreferrer");
 }
   async function showAdminLogin() {
-  try {
-
-    const result = await window.signInWithPopup(
-      window.auth,
-      window.provider
-    );
-
-    if (result.user.uid === ADMIN_UID) {
-
-      isAdmin = true;
-
-      document.getElementById("adminPanel").style.display = "block";
-
-      const btn = document.getElementById("adminKeyBtn");
-      btn.textContent = "🚪";
-      btn.onclick = logoutAdmin;
-
-      document.getElementById("loginMsg").textContent =
-        "✅ Admin Login : " + result.user.email;
-
-      render();
-
-    } else {
-
-      alert("ನೀವು Admin ಅಲ್ಲ");
-      await window.signOut(window.auth);
-
-    }
-
-  } catch (err) {
-
-    console.error(err);
-    alert(err.message);
-
-  }
+  alert("Google Login setup test");
 }
 
 function logoutAdmin() {
-
-  window.signOut(window.auth);
-
   isAdmin = false;
-
   document.getElementById("adminPanel").style.display = "none";
 
   const btn = document.getElementById("adminKeyBtn");
-
   btn.textContent = "🔑";
   btn.onclick = showAdminLogin;
 
