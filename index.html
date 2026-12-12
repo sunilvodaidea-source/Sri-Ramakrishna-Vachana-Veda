@@ -162,7 +162,7 @@ function openSong(id) {
   const song = songs.find(item => String(item.id) === String(id));
   if (song?.url) window.open(song.url, "_blank", "noopener,noreferrer");
 }
-   async function showAdminLogin() {
+  async function showAdminLogin() {
   try {
 
     const result = await window.signInWithPopup(
