@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sri-ramakrishna-vachanaveda.vercel.app/sitemap.xml
