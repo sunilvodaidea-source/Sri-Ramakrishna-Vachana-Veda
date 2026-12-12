@@ -163,25 +163,41 @@ function openSong(id) {
   if (song?.url) window.open(song.url, "_blank", "noopener,noreferrer");
 }
   async function showAdminLogin() {
+  try {
 
-  const result = await window.signInWithPopup(
-    window.auth,
-    window.provider
-  );
+    const result = await window.signInWithPopup(
+      window.auth,
+      window.provider
+    );
 
-  alert("UID = " + result.user.uid);
+    if (result.user.uid === ADMIN_UID) {
 
-}
+      isAdmin = true;
 
-function logoutAdmin() {
-  isAdmin = false;
-  document.getElementById("adminPanel").style.display = "none";
+      document.getElementById("adminPanel").style.display = "block";
 
-  const btn = document.getElementById("adminKeyBtn");
-  btn.textContent = "🔑";
-  btn.onclick = showAdminLogin;
+      const btn = document.getElementById("adminKeyBtn");
+      btn.textContent = "🚪";
+      btn.onclick = logoutAdmin;
 
-  render();
+      document.getElementById("loginMsg").textContent =
+        "✅ " + result.user.email;
+
+      render();
+
+    } else {
+
+      alert("ನೀವು Admin ಅಲ್ಲ");
+      window.signOut(window.auth);
+
+    }
+
+  } catch (err) {
+
+    console.error(err);
+    alert(err.message);
+
+  }
 }
     
  
